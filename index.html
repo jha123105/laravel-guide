@@ -7,24 +7,50 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
 
+        /* Light Mode Variables (Default) */
         :root {
             --primary: #ff7eb3;
             --secondary: #ff758c;
             --bg: #fdfbfb;
             --text: #333;
             --card-bg: #ffffff;
-            --completed: #a8e6cf;
+            --code-bg: #f4f4f4;
+            --code-text: #ff758c;
+            --border: #e0e0e0;
+            --completed-bg: #f0fff4;
+            --completed-border: #a8e6cf;
+            --completed-text: #888;
+            --shadow: rgba(0,0,0,0.05);
+            --shadow-hover: rgba(0,0,0,0.1);
+        }
+
+        /* Dark Mode Variables */
+        [data-theme="dark"] {
+            --primary: #ff7eb3;
+            --secondary: #ff758c;
+            --bg: #121212;
+            --text: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --code-bg: #2d2d2d;
+            --code-text: #ff9eb5;
+            --border: #333;
+            --completed-bg: #1e2a22;
+            --completed-border: #4caf50;
+            --completed-text: #888;
+            --shadow: rgba(0,0,0,0.3);
+            --shadow-hover: rgba(0,0,0,0.5);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         body {
             font-family: 'Quicksand', sans-serif;
-            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background: var(--bg);
             color: var(--text);
             padding: 2rem;
             display: flex;
@@ -40,6 +66,7 @@
         header {
             text-align: center;
             margin-bottom: 2rem;
+            position: relative;
         }
 
         h1 {
@@ -51,13 +78,34 @@
         }
 
         .subtitle {
-            color: #777;
+            color: var(--text);
+            opacity: 0.7;
             font-size: 1.1rem;
+        }
+
+        /* Dark Mode Toggle Button */
+        .theme-toggle {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            background: var(--border);
         }
 
         .progress-container {
             width: 100%;
-            background-color: #e0e0e0;
+            background-color: var(--border);
             border-radius: 20px;
             margin: 1.5rem 0;
             overflow: hidden;
@@ -76,28 +124,31 @@
             padding: 1rem 1.5rem;
             margin-bottom: 0.8rem;
             border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 6px var(--shadow);
             display: flex;
             align-items: flex-start;
             gap: 1rem;
             transition: all 0.3s ease;
             border-left: 4px solid var(--primary);
+            border-top: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
         }
 
         .step-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            box-shadow: 0 6px 12px var(--shadow-hover);
         }
 
         .step-card.completed {
-            background: #f0fff4;
-            border-left: 4px solid var(--completed);
+            background: var(--completed-bg);
+            border-left: 4px solid var(--completed-border);
             opacity: 0.7;
         }
 
         .step-card.completed .step-text {
             text-decoration: line-through;
-            color: #888;
+            color: var(--completed-text);
         }
 
         input[type="checkbox"] {
@@ -115,24 +166,25 @@
         }
 
         code {
-            background: #f4f4f4;
+            background: var(--code-bg);
             padding: 0.2rem 0.4rem;
             border-radius: 4px;
             font-family: monospace;
-            color: var(--secondary);
+            color: var(--code-text);
             font-size: 0.9rem;
+            border: 1px solid var(--border);
         }
 
         .step-card.completed code {
-            background: #e0e0e0;
-            color: #888;
+            opacity: 0.5;
+            text-decoration: none;
         }
 
         .reset-btn {
             display: block;
             margin: 2rem auto;
             padding: 0.8rem 2rem;
-            background: white;
+            background: var(--card-bg);
             color: var(--secondary);
             border: 2px solid var(--secondary);
             border-radius: 30px;
@@ -146,19 +198,57 @@
             background: var(--secondary);
             color: white;
         }
+
+        /* Tips Section */
+        .tips-section {
+            margin-top: 3rem;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px var(--shadow);
+            border-top: 4px solid var(--secondary);
+        }
+
+        .tips-section h2 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .tips-section ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .tips-section li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.4;
+        }
+
+        .tips-section li::before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 1rem;
+        }
     </style>
 </head>
 <body>
 
     <div class="container">
         <header>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
             <h1>Laravel 30-Min Speed Run</h1>
             <p class="subtitle">By Joshie Cutie</p>
             
             <div class="progress-container">
                 <div class="progress-bar" id="progressBar"></div>
             </div>
-            <p style="font-size: 0.9rem; color: #888;" id="progressText">0 / 30 Steps Completed</p>
+            <p style="font-size: 0.9rem; opacity: 0.7;" id="progressText">0 / 30 Steps Completed</p>
         </header>
 
         <main id="steps-container">
@@ -184,7 +274,7 @@
             <div class="step-card"><input type="checkbox" id="s15"><label for="s15" class="step-text">15. Run: <code>composer require barryvdh/laravel-dompdf</code></label></div>
             <div class="step-card"><input type="checkbox" id="s16"><label for="s16" class="step-text">16. Open <code>routes/web.php</code> and import your controllers.</label></div>
             <div class="step-card"><input type="checkbox" id="s17"><label for="s17" class="step-text">17. Add the route middleware group: <code>Route::middleware(['auth'])->group(...)</code> and add your routes inside.</label></div>
-            <div class="step-card"><input type="checkbox" id="s18"><label for="s18" class="step-text">18. Open YourModelController and write the index, create, store, show, edit, update, and destroy functions.</label></div>
+            <div class="step-card"><input type="checkbox" id="s18"><label for="s18" class="step-text">18. Open YourModelController and write the CRUD functions (index, create, store, show, edit, update, destroy).</label></div>
             <div class="step-card"><input type="checkbox" id="s19"><label for="s19" class="step-text">19. Open ReportController and write the index function (with filters) and the exportPdf function.</label></div>
 
             <!-- Frontend -->
@@ -204,9 +294,46 @@
         </main>
 
         <button class="reset-btn" onclick="resetProgress()">Reset Checklist</button>
+
+        <!-- Tips Section -->
+        <section class="tips-section">
+            <h2>🚀 Pro-Tips for the Exam</h2>
+            <ul>
+                <li><strong>Skip the first migrate:</strong> Don't run <code>php artisan migrate</code> immediately after setting up your database. Wait until you create your custom model and migration, then run it once to create the <code>users</code> table and your table together.</li>
+                <li><strong>Breeze Shortcut:</strong> Use <code>php artisan breeze:install blade --no-interaction</code> to skip the terminal prompts.</li>
+                <li><strong>Use Seeder for Demo Data:</strong> Don't waste time manually typing 8 records into the browser. Create a quick Seeder, run <code>php artisan migrate:fresh --seed</code>, and your database is instantly full for screenshots.</li>
+                <li><strong>Copy-Paste the Layout:</strong> Keep an old project open or have a pre-written Blade snippet ready to copy-paste. Typing HTML/Tailwind from scratch wastes time.</li>
+                <li><strong>Don't forget CSRF:</strong> If a form doesn't work, make sure you didn't forget <code>@csrf</code> (and <code>@method('PUT')</code> for edit forms).</li>
+                <li><strong>Relationships Fast:</strong> When saving data in the controller, just use <code>auth()->user()->items()->create($validated);</code>. This automatically fills the <code>user_id</code> column for you!</li>
+            </ul>
+        </section>
     </div>
 
     <script>
+        // --- THEME TOGGLE LOGIC ---
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        // Check for saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            htmlElement.setAttribute('data-theme', 'dark');
+            themeToggleBtn.innerText = '☀️ Light Mode';
+        }
+
+        function toggleTheme() {
+            if (htmlElement.getAttribute('data-theme') === 'dark') {
+                htmlElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggleBtn.innerText = '🌙 Dark Mode';
+            } else {
+                htmlElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggleBtn.innerText = '☀️ Light Mode';
+            }
+        }
+
+        // --- CHECKLIST LOGIC ---
         const checkboxes = document.querySelectorAll('input[type="checkbox"]');
         const progressBar = document.getElementById('progressBar');
         const progressText = document.getElementById('progressText');
@@ -249,6 +376,8 @@
                     cb.closest('.step-card').classList.remove('completed');
                 });
                 updateProgress();
+                // Keep theme intact, just reload to reset checkboxes
+                location.reload(); 
             }
         }
 
