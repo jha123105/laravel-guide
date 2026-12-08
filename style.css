@@ -1,16 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    /* Default Light Mode Variables */
     --bg-color: #f8f9fa;
     --card-bg: #ffffff;
     --text-color: #212529;
     --border-color: #dee2e6;
-    --primary-accent: #0d6efd; /* Bootstrap Blue */
+    --primary-accent: #0d6efd; 
 }
 
 [data-bs-theme="dark"] {
-    /* Dark Mode Variables */
     --bg-color: #121212;
     --card-bg: #1e1e1e;
     --text-color: #e0e0e0;
@@ -28,11 +26,10 @@ body {
     min-height: 100vh;
 }
 
-/* Step Cards */
 .step-card {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
-    border-left: 4px solid var(--primary-accent); /* Formal blue accent */
+    border-left: 4px solid var(--primary-accent);
     border-radius: 6px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -45,13 +42,12 @@ body {
     box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
 }
 
-/* Custom Checkbox */
 .step-checkbox {
     width: 20px;
     height: 20px;
     cursor: pointer;
     border: 2px solid #6c757d;
-    border-radius: 4px !important; /* Square with slight rounded edges */
+    border-radius: 4px !important;
     flex-shrink: 0;
     transition: background-color 0.2s, border-color 0.2s;
 }
@@ -61,10 +57,9 @@ body {
     border-color: var(--primary-accent);
 }
 
-/* Completed State */
 .step-card.completed {
     opacity: 0.6;
-    border-left-color: #198754; /* Success Green */
+    border-left-color: #198754;
     background-color: rgba(25, 135, 84, 0.05);
 }
 
@@ -76,7 +71,7 @@ body {
 /* Code Blocks */
 .code-container {
     position: relative;
-    background: #2d2d2d; /* Keep dark code blocks for readability */
+    background: #2d2d2d; /* Dark background from Prism theme */
     border-radius: 6px;
     margin-top: 8px;
     overflow-x: auto;
@@ -85,15 +80,18 @@ body {
     border: 1px solid #444;
 }
 
-pre {
+pre[class*="language-"] {
     margin: 0 !important;
     padding: 2.5rem 1rem 1rem 1rem !important;
     font-size: 0.85rem;
     line-height: 1.5;
+    background: transparent !important; /* Let container handle bg */
 }
 
-code {
+code[class*="language-"] {
     font-family: 'Consolas', 'Courier New', monospace;
+    background: transparent !important; /* Let container handle bg */
+    text-shadow: none !important;
 }
 
 /* Copy Button */
@@ -125,12 +123,10 @@ code {
     cursor: pointer;
 }
 
-/* Footer */
 footer {
     margin-top: auto;
 }
 
-/* Specific Mobile Adjustments */
 @media (max-width: 576px) {
     h1 { font-size: 1.3rem !important; }
     h4 { font-size: 1rem !important; }
@@ -139,7 +135,7 @@ footer {
         padding: 0.8rem !important;
     }
 
-    pre {
+    pre[class*="language-"] {
         font-size: 0.75rem;
     }
 
