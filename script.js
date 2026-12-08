@@ -2,22 +2,27 @@
 const themeToggleBtn = document.getElementById('themeToggle');
 const htmlElement = document.documentElement;
 
-// Check saved theme
-const savedTheme = localStorage.getItem('laravel_theme') || 'light';
+// Check saved theme (Defaults to dark now)
+const savedTheme = localStorage.getItem('laravel_theme') || 'dark';
+
+// Apply initial theme
 if (savedTheme === 'dark') {
     htmlElement.setAttribute('data-bs-theme', 'dark');
-    themeToggleBtn.innerText = '☀️ Light Mode';
+    themeToggleBtn.innerHTML = '<i class="bi bi-sun-fill"></i> Light Mode';
+} else {
+    htmlElement.setAttribute('data-bs-theme', 'light');
+    themeToggleBtn.innerHTML = '<i class="bi bi-moon-fill"></i> Dark Mode';
 }
 
 function toggleTheme() {
     if (htmlElement.getAttribute('data-bs-theme') === 'dark') {
         htmlElement.setAttribute('data-bs-theme', 'light');
         localStorage.setItem('laravel_theme', 'light');
-        themeToggleBtn.innerText = '🌙 Dark Mode';
+        themeToggleBtn.innerHTML = '<i class="bi bi-moon-fill"></i> Dark Mode';
     } else {
         htmlElement.setAttribute('data-bs-theme', 'dark');
         localStorage.setItem('laravel_theme', 'dark');
-        themeToggleBtn.innerText = '☀️ Light Mode';
+        themeToggleBtn.innerHTML = '<i class="bi bi-sun-fill"></i> Light Mode';
     }
 }
 
@@ -53,7 +58,6 @@ document.querySelectorAll('.step-card label').forEach(label => {
         e.preventDefault();
         const checkbox = label.closest('.card-body').querySelector('.step-checkbox');
         checkbox.checked = !checkbox.checked;
-        // Trigger change event manually
         const event = new Event('change');
         checkbox.dispatchEvent(event);
     });
@@ -83,13 +87,13 @@ function copyCode(button) {
     const text = code.innerText;
     
     navigator.clipboard.writeText(text).then(() => {
-        const originalText = button.innerText;
-        button.innerText = 'Copied! ✓';
+        const originalHTML = button.innerHTML;
+        button.innerHTML = '<i class="bi bi-check2"></i> Copied!';
         button.style.background = '#198754'; // Success green
         button.style.borderColor = '#198754';
         
         setTimeout(() => {
-            button.innerText = originalText;
+            button.innerHTML = originalHTML;
             button.style.background = '';
             button.style.borderColor = '';
         }, 2000);
