@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="light">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,9 @@
     
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Prism.js Syntax Highlighting (Colored Code) -->
+    <!-- Bootstrap Icons (Replaces Emojis) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Prism.js Syntax Highlighting -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
@@ -19,16 +21,16 @@
         <div class="container">
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 mb-2 text-center text-sm-start">
                 <div>
-                    <h1 class="h4 h3-md mb-0 gradient-text fw-bold">Basic CRUD Laravel</h1>
+                    <h1 class="h4 h3-md mb-0 fw-bold text-body">Basic CRUD Laravel</h1>
                 </div>
                 <button class="btn btn-outline-secondary btn-sm rounded-pill mt-1 mt-sm-0" id="themeToggle" onclick="toggleTheme()">
-                    🌙 Dark Mode
+                    <i class="bi bi-sun-fill"></i> Light Mode
                 </button>
             </div>
             
             <div class="d-flex align-items-center gap-2 gap-sm-3 mt-2 mt-sm-3">
                 <div class="progress flex-grow-1" style="height: 8px;">
-                    <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-gradient" role="progressbar" style="width: 0%;"></div>
+                    <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width: 0%;"></div>
                 </div>
                 <span id="progressText" class="fw-bold text-muted text-nowrap" style="font-size: 0.8rem;">0 / 15 Steps</span>
             </div>
@@ -39,8 +41,8 @@
     <main class="container py-3 py-md-4 px-2 px-sm-3">
         
         <!-- DISCLAIMER -->
-        <div class="alert alert-danger shadow-sm border-0 mb-3 d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-2 gap-sm-3 text-center text-sm-start">
-            <span style="font-size: 1.5rem;">⚠️</span>
+        <div class="alert alert-warning shadow-sm border-0 mb-3 d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-2 gap-sm-3 text-center text-sm-start">
+            <i class="bi bi-exclamation-triangle-fill fs-4"></i>
             <div class="small">
                 <strong>DISCLAIMER:</strong> This is a <strong>practice guide only</strong>. Please do not use this directly during the actual exam. Use this to study the flow, logic, and concepts.
             </div>
@@ -48,7 +50,7 @@
 
         <!-- PRO TIP -->
         <div class="alert alert-info shadow-sm border-0 mb-4 d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-2 gap-sm-3 text-center text-sm-start">
-            <span style="font-size: 1.5rem;">💡</span>
+            <i class="bi bi-info-circle-fill fs-4"></i>
             <div class="small">
                 <strong>Pro-Tip:</strong> Don't run <code>php artisan migrate</code> until you've created your Model and Seeder. You will save 2 minutes by running <code>migrate:fresh --seed</code> just once at the end!
             </div>
@@ -66,7 +68,7 @@
                         <label for="step1" class="fw-bold mb-1 cursor-pointer d-block">1. Create Project & Install Essentials</label>
                         <p class="text-muted small mb-2">Run this block one by one in your terminal:</p>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-bash">composer create-project laravel/laravel project-name
 cd project-name
 composer require laravel/breeze --dev
@@ -85,7 +87,7 @@ composer require barryvdh/laravel-dompdf</code></pre>
                         <label for="step2" class="fw-bold mb-1 cursor-pointer d-block">2. Generate All Files</label>
                         <p class="text-muted small mb-2">Run this block to instantly generate files:</p>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-bash">php artisan make:model YourModel -m
 php artisan make:controller YourModelController --resource
 php artisan make:controller ReportController
@@ -120,7 +122,7 @@ DB_PASSWORD=</code></pre>
                         <label for="step4" class="fw-bold mb-1 cursor-pointer d-block">4. Edit Migration</label>
                         <p class="text-muted small mb-2">Open your migration file:</p>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-php">public function up(): void {
     Schema::create('your_models', function (Blueprint $table) {
         $table->id();
@@ -144,7 +146,7 @@ DB_PASSWORD=</code></pre>
                         <label for="step5" class="fw-bold mb-1 cursor-pointer d-block">5. Edit Seeder</label>
                         <p class="text-muted small mb-2">Open your seeder file for instant test data:</p>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-php">public function run(): void {
     $user = \App\Models\User::first() ?? \App\Models\User::factory()->create();
     for($i=1; $i<=8; $i++) {
@@ -167,7 +169,7 @@ DB_PASSWORD=</code></pre>
                     <div class="w-100 overflow-hidden">
                         <label for="step6" class="fw-bold mb-1 cursor-pointer d-block">6. Run Migrations & Seed</label>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-bash">php artisan migrate:fresh --seed</code></pre>
                         </div>
                     </div>
@@ -200,7 +202,7 @@ public function yourModels() { return $this->hasMany(YourModel::class); }</code>
                     <div class="w-100 overflow-hidden">
                         <label for="step8" class="fw-bold mb-1 cursor-pointer d-block">8. Routes</label>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-php">Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', fn() => view('dashboard'))->name('dashboard');
     Route::resource('items', YourModelController::class);
@@ -218,7 +220,7 @@ public function yourModels() { return $this->hasMany(YourModel::class); }</code>
                     <div class="w-100 overflow-hidden">
                         <label for="step9" class="fw-bold mb-1 cursor-pointer d-block">9. CRUD Controller</label>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-php">public function store(Request $request) {
     $validated = $request->validate([
         'name' => 'required|string|max:255',
@@ -240,7 +242,7 @@ public function yourModels() { return $this->hasMany(YourModel::class); }</code>
                     <div class="w-100 overflow-hidden">
                         <label for="step10" class="fw-bold mb-1 cursor-pointer d-block">10. Report Controller</label>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-php">public function index(Request $request) {
     $query = YourModel::query();
     if ($request->filled('status')) $query->where('status', $request->status);
@@ -268,7 +270,7 @@ public function exportPdf(Request $request) {
                     <div class="w-100 overflow-hidden">
                         <label for="step11" class="fw-bold mb-1 cursor-pointer d-block">11. Index View (items/index.blade.php)</label>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-html">@extends('layouts.app')
 @section('content')
 &lt;div class="p-6"&gt;
@@ -302,7 +304,7 @@ public function exportPdf(Request $request) {
                     <div class="w-100 overflow-hidden">
                         <label for="step12" class="fw-bold mb-1 cursor-pointer d-block">12. Create View (items/create.blade.php)</label>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-html">@extends('layouts.app')
 @section('content')
 &lt;div class="p-6"&gt;
@@ -329,7 +331,7 @@ public function exportPdf(Request $request) {
                     <div class="w-100 overflow-hidden">
                         <label for="step13" class="fw-bold mb-1 cursor-pointer d-block">13. Report View (reports/index.blade.php)</label>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-html">@extends('layouts.app')
 @section('content')
 &lt;div class="p-6"&gt;
@@ -360,7 +362,7 @@ public function exportPdf(Request $request) {
                     <div class="w-100 overflow-hidden">
                         <label for="step14" class="fw-bold mb-1 cursor-pointer d-block">14. PDF View (reports/pdf.blade.php)</label>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-html">&lt;html&gt;&lt;body&gt;
     &lt;h2&gt;Report&lt;/h2&gt;
     &lt;table border="1" width="100%"&gt;
@@ -382,7 +384,7 @@ public function exportPdf(Request $request) {
                     <div class="w-100 overflow-hidden">
                         <label for="step15" class="fw-bold mb-1 text-success cursor-pointer d-block">15. Serve and Test!</label>
                         <div class="code-container">
-                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-bash"># Terminal 2:
 npm run dev
 
@@ -402,12 +404,12 @@ php artisan serve</code></pre>
     <!-- Footer / Credits -->
     <footer class="text-center py-4 mt-auto border-top bg-body">
         <p class="text-muted mb-0 small">
-            Created with 💖 by <strong>yushie_alya1</strong> <br>
+            Created by <strong>yushie_alya1</strong> <br>
             Good luck on your exam!
         </p>
     </footer>
 
-    <!-- Prism.js for Code Highlighting (Colors) -->
+    <!-- Prism.js for Code Highlighting -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
     
