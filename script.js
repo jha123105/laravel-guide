@@ -2,10 +2,8 @@
 const themeToggleBtn = document.getElementById('themeToggle');
 const htmlElement = document.documentElement;
 
-// Check saved theme (Defaults to dark now)
 const savedTheme = localStorage.getItem('laravel_theme') || 'dark';
 
-// Apply initial theme
 if (savedTheme === 'dark') {
     htmlElement.setAttribute('data-bs-theme', 'dark');
     themeToggleBtn.innerHTML = '<i class="bi bi-sun-fill"></i> Light Mode';
@@ -32,7 +30,6 @@ const progressBar = document.getElementById('progressBar');
 const progressText = document.getElementById('progressText');
 const totalSteps = checkboxes.length;
 
-// Initialize checkboxes from LocalStorage
 checkboxes.forEach((cb, index) => {
     const isChecked = localStorage.getItem(`laravel_step_${index}`) === 'true';
     if (isChecked) {
@@ -52,7 +49,6 @@ checkboxes.forEach((cb, index) => {
     });
 });
 
-// Clicking the label text should check the box
 document.querySelectorAll('.step-card label').forEach(label => {
     label.addEventListener('click', (e) => {
         e.preventDefault();
@@ -89,7 +85,7 @@ function copyCode(button) {
     navigator.clipboard.writeText(text).then(() => {
         const originalHTML = button.innerHTML;
         button.innerHTML = '<i class="bi bi-check2"></i> Copied!';
-        button.style.background = '#198754'; // Success green
+        button.style.background = '#198754';
         button.style.borderColor = '#198754';
         
         setTimeout(() => {
@@ -103,5 +99,4 @@ function copyCode(button) {
     });
 }
 
-// Initialize progress on load
 updateProgress();
