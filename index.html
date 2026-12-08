@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laravel 30-Min Speed Run | Joshie Cutie</title>
+    <title>Basic CRUD Laravel | yushie_alya1</title>
     
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism.js Syntax Highlighting (Colored Code) -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,11 +17,9 @@
     <!-- Sticky Header -->
     <header class="sticky-top shadow-sm border-bottom py-2 py-md-3 bg-body">
         <div class="container">
-            <!-- Responsive Flex: Stacks on mobile, row on desktop -->
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 mb-2 text-center text-sm-start">
                 <div>
-                    <h1 class="h4 h3-md mb-0 gradient-text fw-bold">Laravel Speed Run</h1>
-                    <small class="text-muted d-block">By Joshie Cutie</small>
+                    <h1 class="h4 h3-md mb-0 gradient-text fw-bold">Basic CRUD Laravel</h1>
                 </div>
                 <button class="btn btn-outline-secondary btn-sm rounded-pill mt-1 mt-sm-0" id="themeToggle" onclick="toggleTheme()">
                     🌙 Dark Mode
@@ -36,6 +37,16 @@
 
     <!-- Main Content -->
     <main class="container py-3 py-md-4 px-2 px-sm-3">
+        
+        <!-- DISCLAIMER -->
+        <div class="alert alert-danger shadow-sm border-0 mb-3 d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-2 gap-sm-3 text-center text-sm-start">
+            <span style="font-size: 1.5rem;">⚠️</span>
+            <div class="small">
+                <strong>DISCLAIMER:</strong> This is a <strong>practice guide only</strong>. Please do not use this directly during the actual exam. Use this to study the flow, logic, and concepts.
+            </div>
+        </div>
+
+        <!-- PRO TIP -->
         <div class="alert alert-info shadow-sm border-0 mb-4 d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-2 gap-sm-3 text-center text-sm-start">
             <span style="font-size: 1.5rem;">💡</span>
             <div class="small">
@@ -384,12 +395,23 @@ php artisan serve</code></pre>
 
         </div>
         
-        <button class="btn btn-outline-danger w-100 mt-4 mb-5 py-3 rounded-pill fw-bold" onclick="resetProgress()">Reset Checklist</button>
+        <button class="btn btn-outline-danger w-100 mt-4 mb-4 py-3 rounded-pill fw-bold" onclick="resetProgress()">Reset Checklist</button>
 
     </main>
 
+    <!-- Footer / Credits -->
+    <footer class="text-center py-4 mt-auto border-top bg-body">
+        <p class="text-muted mb-0 small">
+            Created with 💖 by <strong>yushie_alya1</strong> <br>
+            Good luck on your exam!
+        </p>
+    </footer>
+
+    <!-- Prism.js for Code Highlighting (Colors) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+    
+    <!-- Custom JS -->
     <script src="script.js"></script>
 </body>
 </html>
