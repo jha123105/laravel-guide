@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic CRUD Laravel good for 30 mins by joshie cutie</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        :root {
+            --primary: #ff7eb3;
+            --secondary: #ff758c;
+            --bg: #fdfbfb;
+            --text: #333;
+            --card-bg: #ffffff;
+            --completed: #a8e6cf;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: var(--text);
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 1.1rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+            height: 12px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.8rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .step-card.completed {
+            background: #f0fff4;
+            border-left: 4px solid var(--completed);
+            opacity: 0.7;
+        }
+
+        .step-card.completed .step-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .step-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .step-card.completed code {
+            background: #e0e0e0;
+            color: #888;
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 2rem auto;
+            padding: 0.8rem 2rem;
+            background: white;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Laravel 30-Min Speed Run</h1>
+            <p class="subtitle">By Joshie Cutie</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p style="font-size: 0.9rem; color: #888;" id="progressText">0 / 30 Steps Completed</p>
+        </header>
+
+        <main id="steps-container">
+            <!-- Setup -->
+            <div class="step-card"><input type="checkbox" id="s1"><label for="s1" class="step-text">1. Create a Laravel project and open the folder in VS Code.</label></div>
+            <div class="step-card"><input type="checkbox" id="s2"><label for="s2" class="step-text">2. Run: <code>composer require laravel/breeze --dev</code></label></div>
+            <div class="step-card"><input type="checkbox" id="s3"><label for="s3" class="step-text">3. Run: <code>php artisan breeze:install blade --no-interaction</code></label></div>
+            <div class="step-card"><input type="checkbox" id="s4"><label for="s4" class="step-text">4. Run: <code>npm install</code></label></div>
+
+            <!-- Database -->
+            <div class="step-card"><input type="checkbox" id="s5"><label for="s5" class="step-text">5. Create the database in phpMyAdmin.</label></div>
+            <div class="step-card"><input type="checkbox" id="s6"><label for="s6" class="step-text">6. Open the <code>.env</code> file and update DB_DATABASE, DB_USERNAME, and DB_PASSWORD.</label></div>
+            <div class="step-card"><input type="checkbox" id="s7"><label for="s7" class="step-text">7. Open a second terminal and run: <code>npm run dev</code></label></div>
+            <div class="step-card"><input type="checkbox" id="s8"><label for="s8" class="step-text">8. Run: <code>php artisan make:model YourModel -m</code></label></div>
+
+            <!-- Backend -->
+            <div class="step-card"><input type="checkbox" id="s9"><label for="s9" class="step-text">9. Open the migration file and add the table columns (including the user_id foreign key).</label></div>
+            <div class="step-card"><input type="checkbox" id="s10"><label for="s10" class="step-text">10. Run: <code>php artisan migrate</code> (This creates the users table and your custom table).</label></div>
+            <div class="step-card"><input type="checkbox" id="s11"><label for="s11" class="step-text">11. Open your new model file and set the <code>$fillable</code> array and the relationships (belongsTo).</label></div>
+            <div class="step-card"><input type="checkbox" id="s12"><label for="s12" class="step-text">12. Open the User model and set the relationship (hasMany).</label></div>
+            <div class="step-card"><input type="checkbox" id="s13"><label for="s13" class="step-text">13. Run: <code>php artisan make:controller YourModelController --resource</code></label></div>
+            <div class="step-card"><input type="checkbox" id="s14"><label for="s14" class="step-text">14. Run: <code>php artisan make:controller ReportController</code></label></div>
+            <div class="step-card"><input type="checkbox" id="s15"><label for="s15" class="step-text">15. Run: <code>composer require barryvdh/laravel-dompdf</code></label></div>
+            <div class="step-card"><input type="checkbox" id="s16"><label for="s16" class="step-text">16. Open <code>routes/web.php</code> and import your controllers.</label></div>
+            <div class="step-card"><input type="checkbox" id="s17"><label for="s17" class="step-text">17. Add the route middleware group: <code>Route::middleware(['auth'])->group(...)</code> and add your routes inside.</label></div>
+            <div class="step-card"><input type="checkbox" id="s18"><label for="s18" class="step-text">18. Open YourModelController and write the index, create, store, show, edit, update, and destroy functions.</label></div>
+            <div class="step-card"><input type="checkbox" id="s19"><label for="s19" class="step-text">19. Open ReportController and write the index function (with filters) and the exportPdf function.</label></div>
+
+            <!-- Frontend -->
+            <div class="step-card"><input type="checkbox" id="s20"><label for="s20" class="step-text">20. Create the views folder for your entity (e.g., <code>resources/views/items/</code>).</label></div>
+            <div class="step-card"><input type="checkbox" id="s21"><label for="s21" class="step-text">21. Create <code>index.blade.php</code> (List all items).</label></div>
+            <div class="step-card"><input type="checkbox" id="s22"><label for="s22" class="step-text">22. Create <code>create.blade.php</code> (Form to add an item).</label></div>
+            <div class="step-card"><input type="checkbox" id="s23"><label for="s23" class="step-text">23. Create <code>edit.blade.php</code> (Form to update an item).</label></div>
+            <div class="step-card"><input type="checkbox" id="s24"><label for="s24" class="step-text">24. Create <code>show.blade.php</code> (Single item details).</label></div>
+            <div class="step-card"><input type="checkbox" id="s25"><label for="s25" class="step-text">25. Create <code>resources/views/reports/index.blade.php</code> (Report table with filters).</label></div>
+            <div class="step-card"><input type="checkbox" id="s26"><label for="s26" class="step-text">26. Create <code>resources/views/reports/pdf.blade.php</code> (Clean HTML layout for the PDF).</label></div>
+            <div class="step-card"><input type="checkbox" id="s27"><label for="s27" class="step-text">27. Open <code>dashboard.blade.php</code> and add navigation links to your main list and reports.</label></div>
+
+            <!-- Final Steps -->
+            <div class="step-card"><input type="checkbox" id="s28"><label for="s28" class="step-text">28. (Optional) Open your seeder file and add sample records for testing.</label></div>
+            <div class="step-card"><input type="checkbox" id="s29"><label for="s29" class="step-text">29. Run: <code>php artisan optimize:clear</code></label></div>
+            <div class="step-card"><input type="checkbox" id="s30"><label for="s30" class="step-text">30. Run: <code>php artisan serve</code> and test the application in your browser.</label></div>
+        </main>
+
+        <button class="reset-btn" onclick="resetProgress()">Reset Checklist</button>
+    </div>
+
+    <script>
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+
+        // Load saved state from LocalStorage
+        checkboxes.forEach((cb, index) => {
+            const savedState = localStorage.getItem(`step_${index}`);
+            if (savedState === 'true') {
+                cb.checked = true;
+                cb.closest('.step-card').classList.add('completed');
+            }
+
+            // Add event listener to update state and progress bar
+            cb.addEventListener('change', () => {
+                localStorage.setItem(`step_${index}`, cb.checked);
+                
+                if (cb.checked) {
+                    cb.closest('.step-card').classList.add('completed');
+                } else {
+                    cb.closest('.step-card').classList.remove('completed');
+                }
+                updateProgress();
+            });
+        });
+
+        function updateProgress() {
+            const total = checkboxes.length;
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const percentage = (checked / total) * 100;
+
+            progressBar.style.width = `${percentage}%`;
+            progressText.innerText = `${checked} / ${total} Steps Completed`;
+        }
+
+        function resetProgress() {
+            if (confirm("Are you sure you want to reset your progress?")) {
+                localStorage.clear();
+                checkboxes.forEach(cb => {
+                    cb.checked = false;
+                    cb.closest('.step-card').classList.remove('completed');
+                });
+                updateProgress();
+            }
+        }
+
+        // Initialize progress on load
+        updateProgress();
+    </script>
+
+</body>
+</html>
