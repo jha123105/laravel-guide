@@ -1,23 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --primary-color: #ff7eb3;
-    --secondary-color: #ff758c;
-    --bg-color: #f4f6f8;
+    /* Default Light Mode Variables */
+    --bg-color: #f8f9fa;
     --card-bg: #ffffff;
-    --text-color: #333;
+    --text-color: #212529;
+    --border-color: #dee2e6;
+    --primary-accent: #0d6efd; /* Bootstrap Blue */
 }
 
 [data-bs-theme="dark"] {
-    --primary-color: #ff7eb3;
-    --secondary-color: #ff758c;
+    /* Dark Mode Variables */
     --bg-color: #121212;
     --card-bg: #1e1e1e;
     --text-color: #e0e0e0;
+    --border-color: #333333;
+    --primary-accent: #0d6efd;
 }
 
 body {
-    font-family: 'Quicksand', sans-serif;
+    font-family: 'Inter', sans-serif;
     background-color: var(--bg-color);
     color: var(--text-color);
     transition: background-color 0.3s, color 0.3s;
@@ -26,76 +28,72 @@ body {
     min-height: 100vh;
 }
 
-/* Header Gradient */
-.gradient-text {
-    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.bg-gradient {
-    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-}
-
 /* Step Cards */
 .step-card {
     background-color: var(--card-bg);
-    border: none;
-    border-left: 4px solid var(--primary-color);
-    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-accent); /* Formal blue accent */
+    border-radius: 6px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .step-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 15px rgba(0,0,0,0.1) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}
+
+[data-bs-theme="dark"] .step-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
 }
 
 /* Custom Checkbox */
 .step-checkbox {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     cursor: pointer;
-    border: 2px solid #ccc;
-    border-radius: 50% !important;
+    border: 2px solid #6c757d;
+    border-radius: 4px !important; /* Square with slight rounded edges */
     flex-shrink: 0;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s, border-color 0.2s;
 }
+
 .step-checkbox:checked {
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
+    background-color: var(--primary-accent);
+    border-color: var(--primary-accent);
 }
 
 /* Completed State */
 .step-card.completed {
     opacity: 0.6;
-    border-left-color: #198754;
+    border-left-color: #198754; /* Success Green */
     background-color: rgba(25, 135, 84, 0.05);
 }
+
 .step-card.completed label {
     text-decoration: line-through;
-    color: #888;
+    color: #6c757d;
 }
 
 /* Code Blocks */
 .code-container {
     position: relative;
-    background: #2d2d2d;
-    border-radius: 8px;
+    background: #2d2d2d; /* Keep dark code blocks for readability */
+    border-radius: 6px;
     margin-top: 8px;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     max-width: 100%;
+    border: 1px solid #444;
 }
 
 pre {
     margin: 0 !important;
     padding: 2.5rem 1rem 1rem 1rem !important;
     font-size: 0.85rem;
-    line-height: 1.4;
+    line-height: 1.5;
 }
 
 code {
-    font-family: 'Courier New', Courier, monospace;
+    font-family: 'Consolas', 'Courier New', monospace;
 }
 
 /* Copy Button */
@@ -103,22 +101,24 @@ code {
     position: absolute;
     top: 6px;
     right: 6px;
-    background: rgba(255, 255, 255, 0.15);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #383838;
+    color: #e0e0e0;
+    border: 1px solid #555;
     border-radius: 4px;
     padding: 4px 10px;
     font-size: 0.75rem;
     cursor: pointer;
     transition: all 0.2s;
     z-index: 10;
-    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    gap: 4px;
 }
 
 .copy-btn:hover, .copy-btn:active {
-    background: var(--primary-color);
+    background: var(--primary-accent);
     color: white;
-    border-color: var(--primary-color);
+    border-color: var(--primary-accent);
 }
 
 .cursor-pointer {
@@ -144,7 +144,7 @@ footer {
     }
 
     .step-checkbox {
-        width: 22px;
-        height: 22px;
+        width: 18px;
+        height: 18px;
     }
 }
