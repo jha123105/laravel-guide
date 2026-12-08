@@ -21,6 +21,9 @@ body {
     background-color: var(--bg-color);
     color: var(--text-color);
     transition: background-color 0.3s, color 0.3s;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 /* Header Gradient */
@@ -80,13 +83,13 @@ body {
     border-radius: 8px;
     margin-top: 8px;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    -webkit-overflow-scrolling: touch;
     max-width: 100%;
 }
 
 pre {
     margin: 0 !important;
-    padding: 2.5rem 1rem 1rem 1rem !important; /* Top padding ensures Copy btn doesn't cover code */
+    padding: 2.5rem 1rem 1rem 1rem !important;
     font-size: 0.85rem;
     line-height: 1.4;
 }
@@ -122,6 +125,11 @@ code {
     cursor: pointer;
 }
 
+/* Footer */
+footer {
+    margin-top: auto;
+}
+
 /* Specific Mobile Adjustments */
 @media (max-width: 576px) {
     h1 { font-size: 1.3rem !important; }
@@ -132,7 +140,7 @@ code {
     }
 
     pre {
-        font-size: 0.75rem; /* Smaller font for tiny screens */
+        font-size: 0.75rem;
     }
 
     .step-checkbox {
