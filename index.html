@@ -1,497 +1,410 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Basic CRUD Laravel good for 30 mins by joshie cutie</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
-
-        /* Light Mode Variables */
-        :root {
-            --primary: #ff7eb3;
-            --secondary: #ff758c;
-            --bg: #f4f6f8;
-            --text: #333;
-            --card-bg: #ffffff;
-            --code-bg: #f4f4f4;
-            --code-text: #d63384;
-            --border: #e2e8f0;
-            --completed-bg: #f0fff4;
-            --completed-border: #a8e6cf;
-            --completed-text: #a0aec0;
-            --shadow: rgba(0,0,0,0.04);
-            --shadow-hover: rgba(0,0,0,0.08);
-            --header-bg: rgba(255, 255, 255, 0.95);
-        }
-
-        /* Dark Mode Variables */
-        [data-theme="dark"] {
-            --primary: #ff7eb3;
-            --secondary: #ff758c;
-            --bg: #121212;
-            --text: #e0e0e0;
-            --card-bg: #1e1e1e;
-            --code-bg: #2d2d2d;
-            --code-text: #ff9eb5;
-            --border: #333;
-            --completed-bg: #1e2a22;
-            --completed-border: #4caf50;
-            --completed-text: #666;
-            --shadow: rgba(0,0,0,0.3);
-            --shadow-hover: rgba(0,0,0,0.5);
-            --header-bg: rgba(18, 18, 18, 0.95);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            -webkit-tap-highlight-color: transparent; /* Removes blue highlight on mobile tap */
-        }
-
-        body {
-            font-family: 'Quicksand', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            padding-bottom: 3rem;
-            min-height: 100vh;
-        }
-
-        /* Sticky Header for Progress Tracking */
-        .sticky-header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: var(--header-bg);
-            backdrop-filter: blur(10px);
-            padding: 1rem;
-            box-shadow: 0 4px 10px var(--shadow);
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 1.5rem;
-        }
-
-        .header-content {
-            max-width: 800px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .title-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-        }
-
-        h1 {
-            font-size: 1.8rem;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 700;
-        }
-
-        .subtitle {
-            color: var(--text);
-            opacity: 0.6;
-            font-size: 0.9rem;
-            display: block;
-            text-align: center;
-            margin-top: -0.2rem;
-        }
-
-        /* Theme Toggle */
-        .theme-toggle {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 0.5rem 0.8rem;
-            border-radius: 20px;
-            cursor: pointer;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            box-shadow: 0 2px 4px var(--shadow);
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-
-        .theme-toggle:hover {
-            background: var(--border);
-        }
-
-        .progress-container {
-            width: 100%;
-            background-color: var(--border);
-            border-radius: 20px;
-            margin-top: 0.5rem;
-            overflow: hidden;
-            height: 8px;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            width: 0%;
-            transition: width 0.4s ease;
-            border-radius: 20px;
-        }
-
-        #progressText {
-            font-size: 0.8rem;
-            opacity: 0.7;
-            margin-top: 0.3rem;
-            text-align: right;
-            width: 100%;
-            font-weight: 600;
-        }
-
-        /* Main Container */
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
-
-        /* Clickable Step Cards */
-        .step-card {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            background: var(--card-bg);
-            padding: 1.2rem;
-            margin-bottom: 0.8rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 5px var(--shadow);
-            border: 1px solid var(--border);
-            border-left: 5px solid var(--primary);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            user-select: none;
-        }
-
-        .step-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 12px var(--shadow-hover);
-        }
-
-        /* Completed State */
-        .step-card.completed {
-            background: var(--completed-bg);
-            border-left: 5px solid var(--completed-border);
-            opacity: 0.7;
-        }
-
-        .step-card.completed .step-text {
-            text-decoration: line-through;
-            color: var(--completed-text);
-        }
-
-        .step-card.completed code {
-            opacity: 0.5;
-            text-decoration: none;
-        }
-
-        /* Hide actual checkbox, style custom circle */
-        input[type="checkbox"] {
-            appearance: none;
-            -webkit-appearance: none;
-            width: 24px;
-            height: 24px;
-            border: 2px solid var(--border);
-            border-radius: 50%;
-            cursor: pointer;
-            margin-top: 2px;
-            flex-shrink: 0;
-            position: relative;
-            background: var(--card-bg);
-        }
-
-        input[type="checkbox"]:checked {
-            background: var(--primary);
-            border-color: var(--primary);
-        }
-
-        input[type="checkbox"]:checked::after {
-            content: "✓";
-            color: white;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .step-text {
-            font-size: 1rem;
-            line-height: 1.5;
-            flex: 1;
-            word-break: break-word; /* Prevents long text from overflowing */
-        }
-
-        /* Responsive Code Blocks */
-        code {
-            background: var(--code-bg);
-            padding: 0.2rem 0.4rem;
-            border-radius: 6px;
-            font-family: monospace;
-            color: var(--code-text);
-            font-size: 0.9rem;
-            border: 1px solid var(--border);
-            word-wrap: break-word;
-            white-space: pre-wrap; /* Allows wrapping inside code */
-            display: inline-block;
-            margin-top: 0.2rem;
-        }
-
-        /* Buttons */
-        .reset-btn {
-            display: block;
-            margin: 2rem auto;
-            padding: 0.8rem 2rem;
-            background: transparent;
-            color: var(--secondary);
-            border: 2px solid var(--secondary);
-            border-radius: 30px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .reset-btn:hover {
-            background: var(--secondary);
-            color: white;
-        }
-
-        /* Tips Section */
-        .tips-section {
-            margin-top: 3rem;
-            background: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px var(--shadow);
-            border-top: 4px solid var(--secondary);
-            border-left: 1px solid var(--border);
-            border-right: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .tips-section h2 {
-            color: var(--secondary);
-            margin-bottom: 1rem;
-            font-size: 1.4rem;
-            text-align: center;
-        }
-
-        .tips-section ul {
-            list-style-type: none;
-        }
-
-        .tips-section li {
-            margin-bottom: 0.8rem;
-            padding-left: 1.8rem;
-            position: relative;
-            line-height: 1.5;
-            font-size: 0.95rem;
-        }
-
-        .tips-section li::before {
-            content: "💡";
-            position: absolute;
-            left: 0;
-            top: 2px;
-            font-size: 1.1rem;
-        }
-
-        /* Mobile Adjustments */
-        @media (max-width: 600px) {
-            .title-row {
-                flex-direction: column;
-                gap: 0.8rem;
-                align-items: center;
-            }
-            h1 {
-                font-size: 1.5rem;
-                text-align: center;
-            }
-            .theme-toggle {
-                position: absolute;
-                top: 1rem;
-                right: 1rem;
-                padding: 0.4rem 0.6rem;
-                font-size: 0.75rem;
-            }
-            .step-card {
-                padding: 1rem;
-                gap: 0.8rem;
-            }
-            .step-text {
-                font-size: 0.95rem;
-            }
-            code {
-                font-size: 0.85rem;
-            }
-        }
-    </style>
+    <title>Laravel 30-Min Speed Run | Joshie Cutie</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Prism.js Syntax Highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- Sticky Header -->
-    <header class="sticky-header">
-        <div class="header-content">
-            <div class="title-row">
-                <h1>Laravel 30-Min Speed Run</h1>
-                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙 Dark</button>
+    <header class="sticky-top shadow-sm border-bottom py-3 bg-body">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                    <h1 class="h3 mb-0 gradient-text fw-bold">Laravel 30-Min Speed Run</h1>
+                    <small class="text-muted">By Joshie Cutie</small>
+                </div>
+                <button class="btn btn-outline-secondary rounded-pill" id="themeToggle" onclick="toggleTheme()">
+                    🌙 Dark Mode
+                </button>
             </div>
-            <span class="subtitle">By Joshie Cutie</span>
             
-            <div class="progress-container">
-                <div class="progress-bar" id="progressBar"></div>
+            <div class="d-flex align-items-center gap-3 mt-3">
+                <div class="progress flex-grow-1" style="height: 10px;">
+                    <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-gradient" role="progressbar" style="width: 0%;"></div>
+                </div>
+                <span id="progressText" class="fw-bold small text-muted" style="min-width: 120px;">0 / 34 Steps</span>
             </div>
-            <div id="progressText">0 / 30 Steps Completed</div>
         </div>
     </header>
 
-    <div class="container">
-        <main id="steps-container">
-            <!-- Setup -->
-            <label class="step-card"><input type="checkbox" id="s1"><span class="step-text">1. Create a Laravel project and open the folder in VS Code.</span></label>
-            <label class="step-card"><input type="checkbox" id="s2"><span class="step-text">2. Run: <br><code>composer require laravel/breeze --dev</code></span></label>
-            <label class="step-card"><input type="checkbox" id="s3"><span class="step-text">3. Run: <br><code>php artisan breeze:install blade --no-interaction</code></span></label>
-            <label class="step-card"><input type="checkbox" id="s4"><span class="step-text">4. Run: <br><code>npm install</code></span></label>
+    <!-- Main Content -->
+    <main class="container py-4">
+        <div class="alert alert-info shadow-sm border-0 mb-4 d-flex align-items-center gap-3">
+            <span style="font-size: 1.5rem;">💡</span>
+            <div>
+                <strong>Pro-Tip:</strong> Don't run <code>php artisan migrate</code> until you've created your Model and Seeder. You will save 2 minutes by running <code>migrate:fresh --seed</code> just once at the end!
+            </div>
+        </div>
 
-            <!-- Database -->
-            <label class="step-card"><input type="checkbox" id="s5"><span class="step-text">5. Create the database in phpMyAdmin.</span></label>
-            <label class="step-card"><input type="checkbox" id="s6"><span class="step-text">6. Open the <code>.env</code> file and update DB_DATABASE, DB_USERNAME, and DB_PASSWORD.</span></label>
-            <label class="step-card"><input type="checkbox" id="s7"><span class="step-text">7. Open a second terminal and run: <br><code>npm run dev</code></span></label>
-            <label class="step-card"><input type="checkbox" id="s8"><span class="step-text">8. Run: <br><code>php artisan make:model YourModel -m</code></span></label>
+        <div id="checklist-container">
+            
+            <!-- Phase 1 -->
+            <h4 class="mt-4 mb-3 text-primary border-bottom pb-2">Phase 1: Terminal Setup</h4>
 
-            <!-- Backend -->
-            <label class="step-card"><input type="checkbox" id="s9"><span class="step-text">9. Open the migration file and add the table columns (including the user_id foreign key).</span></label>
-            <label class="step-card"><input type="checkbox" id="s10"><span class="step-text">10. Run: <br><code>php artisan migrate</code></span></label>
-            <label class="step-card"><input type="checkbox" id="s11"><span class="step-text">11. Open your new model file and set the <code>$fillable</code> array and the relationships (belongsTo).</span></label>
-            <label class="step-card"><input type="checkbox" id="s12"><span class="step-text">12. Open the User model and set the relationship (hasMany).</span></label>
-            <label class="step-card"><input type="checkbox" id="s13"><span class="step-text">13. Run: <br><code>php artisan make:controller YourModelController --resource</code></span></label>
-            <label class="step-card"><input type="checkbox" id="s14"><span class="step-text">14. Run: <br><code>php artisan make:controller ReportController</code></span></label>
-            <label class="step-card"><input type="checkbox" id="s15"><span class="step-text">15. Run: <br><code>composer require barryvdh/laravel-dompdf</code></span></label>
-            <label class="step-card"><input type="checkbox" id="s16"><span class="step-text">16. Open <code>routes/web.php</code> and import your controllers.</span></label>
-            <label class="step-card"><input type="checkbox" id="s17"><span class="step-text">17. Add the route middleware group: <br><code>Route::middleware(['auth'])->group(...)</code></span></label>
-            <label class="step-card"><input type="checkbox" id="s18"><span class="step-text">18. Open YourModelController and write the CRUD functions (index, create, store, show, edit, update, destroy).</span></label>
-            <label class="step-card"><input type="checkbox" id="s19"><span class="step-text">19. Open ReportController and write the index function (with filters) and the exportPdf function.</span></label>
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step1">
+                    <div class="w-100">
+                        <label for="step1" class="fw-bold mb-1 cursor-pointer">1. Create Project & Install Essentials</label>
+                        <p class="text-muted small mb-2">Open your terminal in `htdocs` and run this entire block one by one:</p>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-bash">composer create-project laravel/laravel project-name
+cd project-name
+composer require laravel/breeze --dev
+php artisan breeze:install blade --no-interaction
+npm install
+composer require barryvdh/laravel-dompdf</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-            <!-- Frontend -->
-            <label class="step-card"><input type="checkbox" id="s20"><span class="step-text">20. Create the views folder for your entity (e.g., <code>resources/views/items/</code>).</span></label>
-            <label class="step-card"><input type="checkbox" id="s21"><span class="step-text">21. Create <code>index.blade.php</code> (List all items).</span></label>
-            <label class="step-card"><input type="checkbox" id="s22"><span class="step-text">22. Create <code>create.blade.php</code> (Form to add an item).</span></label>
-            <label class="step-card"><input type="checkbox" id="s23"><span class="step-text">23. Create <code>edit.blade.php</code> (Form to update an item).</span></label>
-            <label class="step-card"><input type="checkbox" id="s24"><span class="step-text">24. Create <code>show.blade.php</code> (Single item details).</span></label>
-            <label class="step-card"><input type="checkbox" id="s25"><span class="step-text">25. Create <code>resources/views/reports/index.blade.php</code> (Report table with filters).</span></label>
-            <label class="step-card"><input type="checkbox" id="s26"><span class="step-text">26. Create <code>resources/views/reports/pdf.blade.php</code> (Clean HTML layout for the PDF).</span></label>
-            <label class="step-card"><input type="checkbox" id="s27"><span class="step-text">27. Open <code>dashboard.blade.php</code> and add navigation links.</span></label>
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step2">
+                    <div class="w-100">
+                        <label for="step2" class="fw-bold mb-1 cursor-pointer">2. Generate All Files</label>
+                        <p class="text-muted small mb-2">Run this block to instantly generate models, controllers, and seeders:</p>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-bash">php artisan make:model YourModel -m
+php artisan make:controller YourModelController --resource
+php artisan make:controller ReportController
+php artisan make:seeder YourModelSeeder</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-            <!-- Final Steps -->
-            <label class="step-card"><input type="checkbox" id="s28"><span class="step-text">28. (Optional) Open your seeder file and add sample records for testing.</span></label>
-            <label class="step-card"><input type="checkbox" id="s29"><span class="step-text">29. Run: <br><code>php artisan optimize:clear</code></span></label>
-            <label class="step-card"><input type="checkbox" id="s30"><span class="step-text">30. Run: <br><code>php artisan serve</code> and test the application.</span></label>
-        </main>
+            <!-- Phase 2 -->
+            <h4 class="mt-5 mb-3 text-primary border-bottom pb-2">Phase 2: Database</h4>
 
-        <button class="reset-btn" onclick="resetProgress()">Reset Checklist</button>
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step3">
+                    <div class="w-100">
+                        <label for="step3" class="fw-bold mb-1 cursor-pointer">3. Create Database & Edit .env</label>
+                        <p class="text-muted small mb-2">Create DB in phpMyAdmin. Open <code>.env</code> and update:</p>
+                        <div class="code-container">
+                            <pre><code class="language-env">DB_DATABASE=your_database_name
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        <!-- Tips Section -->
-        <section class="tips-section">
-            <h2>🚀 Pro-Tips for the Exam</h2>
-            <ul>
-                <li><strong>Skip the first migrate:</strong> Don't run <code>php artisan migrate</code> immediately after setting up your database. Wait until you create your custom model, then run it once to create the <code>users</code> table and your table together.</li>
-                <li><strong>Breeze Shortcut:</strong> Use <code>php artisan breeze:install blade --no-interaction</code> to skip the terminal prompts.</li>
-                <li><strong>Use Seeder for Demo Data:</strong> Don't waste time manually typing 8 records into the browser. Create a quick Seeder, run <code>php artisan migrate:fresh --seed</code>, and your database is instantly full for screenshots.</li>
-                <li><strong>Don't forget CSRF:</strong> If a form doesn't work, make sure you didn't forget <code>@csrf</code> (and <code>@method('PUT')</code> for edit forms).</li>
-                <li><strong>Relationships Fast:</strong> When saving data in the controller, just use <code>auth()->user()->items()->create($validated);</code>. This automatically fills the <code>user_id</code> column for you!</li>
-            </ul>
-        </section>
-    </div>
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step4">
+                    <div class="w-100">
+                        <label for="step4" class="fw-bold mb-1 cursor-pointer">4. Edit Migration</label>
+                        <p class="text-muted small mb-2">Open <code>database/migrations/xxxx_create_your_models_table.php</code>:</p>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-php">public function up(): void {
+    Schema::create('your_models', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+        $table->string('name');
+        $table->decimal('price', 8, 2);
+        $table->string('status');
+        $table->text('description')->nullable();
+        $table->timestamps();
+    });
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <script>
-        // --- THEME TOGGLE LOGIC ---
-        const themeToggleBtn = document.getElementById('themeToggle');
-        const htmlElement = document.documentElement;
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step5">
+                    <div class="w-100">
+                        <label for="step5" class="fw-bold mb-1 cursor-pointer">5. Edit Seeder (For Instant Demo Data)</label>
+                        <p class="text-muted small mb-2">Open <code>database/seeders/YourModelSeeder.php</code>:</p>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-php">public function run(): void {
+    $user = \App\Models\User::first() ?? \App\Models\User::factory()->create();
+    // Add 8 records for your screenshots
+    for($i=1; $i<=8; $i++) {
+        $user->yourModels()->create([
+            'name' => "Item $i",
+            'price' => 100 * $i,
+            'status' => $i % 2 == 0 ? 'Available' : 'Unavailable',
+            'description' => 'Sample description.'
+        ]);
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        // Check for saved theme
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark') {
-            htmlElement.setAttribute('data-theme', 'dark');
-            themeToggleBtn.innerText = '☀️ Light';
-        }
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step6">
+                    <div class="w-100">
+                        <label for="step6" class="fw-bold mb-1 cursor-pointer">6. Run Migrations & Seed</label>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-bash">php artisan migrate:fresh --seed</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        function toggleTheme() {
-            if (htmlElement.getAttribute('data-theme') === 'dark') {
-                htmlElement.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
-                themeToggleBtn.innerText = '🌙 Dark';
-            } else {
-                htmlElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                themeToggleBtn.innerText = '☀️ Light';
-            }
-        }
+            <!-- Phase 3 -->
+            <h4 class="mt-5 mb-3 text-primary border-bottom pb-2">Phase 3: Backend Logic</h4>
 
-        // --- CHECKLIST LOGIC ---
-        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-        const progressBar = document.getElementById('progressBar');
-        const progressText = document.getElementById('progressText');
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step7">
+                    <div class="w-100">
+                        <label for="step7" class="fw-bold mb-1 cursor-pointer">7. Models & Relationships</label>
+                        <p class="text-muted small mb-2">Open <code>app/Models/YourModel.php</code>:</p>
+                        <div class="code-container">
+                            <pre><code class="language-php">protected $fillable = ['user_id', 'name', 'price', 'status', 'description'];
+public function user() { return $this->belongsTo(User::class); }</code></pre>
+                        </div>
+                        <p class="text-muted small mt-2 mb-2">Open <code>app/Models/User.php</code>:</p>
+                        <div class="code-container">
+                            <pre><code class="language-php">public function yourModels() { return $this->hasMany(YourModel::class); }</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        // Load saved state from LocalStorage
-        checkboxes.forEach((cb, index) => {
-            const savedState = localStorage.getItem(`step_${index}`);
-            if (savedState === 'true') {
-                cb.checked = true;
-                cb.closest('.step-card').classList.add('completed');
-            }
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step8">
+                    <div class="w-100">
+                        <label for="step8" class="fw-bold mb-1 cursor-pointer">8. Routes</label>
+                        <p class="text-muted small mb-2">Open <code>routes/web.php</code>:</p>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-php">use App\Http\Controllers\YourModelController;
+use App\Http\Controllers\ReportController;
 
-            // Add event listener to update state and progress bar
-            cb.addEventListener('change', () => {
-                localStorage.setItem(`step_${index}`, cb.checked);
-                
-                if (cb.checked) {
-                    cb.closest('.step-card').classList.add('completed');
-                } else {
-                    cb.closest('.step-card').classList.remove('completed');
-                }
-                updateProgress();
-            });
-        });
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', fn() => view('dashboard'))->name('dashboard');
+    Route::resource('items', YourModelController::class);
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/pdf', [ReportController::class, 'exportPdf'])->name('reports.pdf');
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        function updateProgress() {
-            const total = checkboxes.length;
-            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
-            const percentage = (checked / total) * 100;
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step9">
+                    <div class="w-100">
+                        <label for="step9" class="fw-bold mb-1 cursor-pointer">9. CRUD Controller</label>
+                        <p class="text-muted small mb-2">Open <code>YourModelController.php</code>:</p>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-php">public function store(Request $request) {
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'price' => 'required|numeric|min:0',
+        'status' => 'required|in:Available,Unavailable',
+        'description' => 'nullable|string',
+    ]);
+    auth()->user()->yourModels()->create($validated); // Magic trick: links user automatically
+    return redirect()->route('items.index')->with('success', 'Created!');
+}
+// Apply the same validation to update(). For destroy(), just $item->delete();</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-            progressBar.style.width = `${percentage}%`;
-            progressText.innerText = `${checked} / ${total} Steps Completed`;
-        }
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step10">
+                    <div class="w-100">
+                        <label for="step10" class="fw-bold mb-1 cursor-pointer">10. Report Controller</label>
+                        <p class="text-muted small mb-2">Open <code>ReportController.php</code>:</p>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-php">public function index(Request $request) {
+    $query = YourModel::query();
+    if ($request->filled('status')) $query->where('status', $request->status);
+    $items = $query->latest()->get();
+    return view('reports.index', compact('items'));
+}
+public function exportPdf(Request $request) {
+    $query = YourModel::query();
+    if ($request->filled('status')) $query->where('status', $request->status);
+    $items = $query->get();
+    $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('reports.pdf', compact('items'));
+    return $pdf->download('report.pdf');
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        function resetProgress() {
-            if (confirm("Are you sure you want to reset your progress?")) {
-                localStorage.clear();
-                checkboxes.forEach(cb => {
-                    cb.checked = false;
-                    cb.closest('.step-card').classList.remove('completed');
-                });
-                updateProgress();
-                location.reload(); 
-            }
-        }
+            <!-- Phase 4 -->
+            <h4 class="mt-5 mb-3 text-primary border-bottom pb-2">Phase 4: Views (Blade)</h4>
 
-        // Initialize progress on load
-        updateProgress();
-    </script>
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step11">
+                    <div class="w-100">
+                        <label for="step11" class="fw-bold mb-1 cursor-pointer">11. Index View (`items/index.blade.php`)</label>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-html">@extends('layouts.app')
+@section('content')
+<div class="p-6">
+    <a href="{{ route('items.create') }}" class="btn btn-primary">Add Item</a>
+    <a href="{{ route('reports.index') }}" class="btn btn-secondary">Reports</a>
+    <table class="table mt-4">
+        @foreach($items as $item)
+        <tr>
+            <td>{{ $item->name }}</td>
+            <td>{{ $item->price }}</td>
+            <td>
+                <a href="{{ route('items.edit', $item) }}">Edit</a>
+                <form action="{{ route('items.destroy', $item) }}" method="POST" class="d-inline">
+                    @csrf @method('DELETE')
+                    <button onclick="return confirm('Delete?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        @endforeach
+    </table>
+</div>
+@endsection</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step12">
+                    <div class="w-100">
+                        <label for="step12" class="fw-bold mb-1 cursor-pointer">12. Create/Edit View (`items/create.blade.php`)</label>
+                        <p class="text-muted small mb-2">(For edit, add `@method('PUT')` and `value="{{ $item->name }}"`)</p>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-html">@extends('layouts.app')
+@section('content')
+<div class="p-6">
+    <form action="{{ route('items.store') }}" method="POST">
+        @csrf
+        <input type="text" name="name" placeholder="Name" class="form-control mb-2" required>
+        <input type="number" name="price" placeholder="Price" class="form-control mb-2" required>
+        <select name="status" class="form-control mb-2">
+            <option value="Available">Available</option>
+            <option value="Unavailable">Unavailable</option>
+        </select>
+        <button type="submit" class="btn btn-success">Save</button>
+    </form>
+</div>
+@endsection</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step13">
+                    <div class="w-100">
+                        <label for="step13" class="fw-bold mb-1 cursor-pointer">13. Report View (`reports/index.blade.php`)</label>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-html">@extends('layouts.app')
+@section('content')
+<div class="p-6">
+    <form method="GET" action="{{ route('reports.index') }}" class="flex gap-2 mb-4">
+        <select name="status" class="form-control">
+            <option value="">All Status</option>
+            <option value="Available">Available</option>
+            <option value="Unavailable">Unavailable</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </form>
+    <a href="{{ route('reports.pdf', request()->query()) }}" class="btn btn-danger">Download PDF</a>
+    <table class="table mt-4">
+        @foreach($items as $item)
+        <tr><td>{{ $item->name }}</td><td>{{ $item->status }}</td></tr>
+        @endforeach
+    </table>
+</div>
+@endsection</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card step-card mb-3 shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step14">
+                    <div class="w-100">
+                        <label for="step14" class="fw-bold mb-1 cursor-pointer">14. PDF View (`reports/pdf.blade.php`)</label>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-html"><html><body>
+    <h2>Report</h2>
+    <table border="1" width="100%">
+        @foreach($items as $item)
+        <tr><td>{{ $item->name }}</td><td>{{ $item->status }}</td></tr>
+        @endforeach
+    </table>
+</body></html></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 5 -->
+            <h4 class="mt-5 mb-3 text-primary border-bottom pb-2">Phase 5: Final Test</h4>
+            <div class="card step-card mb-3 shadow-sm border-success">
+                <div class="card-body d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step15">
+                    <div class="w-100">
+                        <label for="step15" class="fw-bold mb-1 text-success cursor-pointer">15. Serve and Test!</label>
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre><code class="language-bash"># Terminal 2:
+npm run dev
+
+# Terminal 1:
+php artisan serve</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <button class="btn btn-outline-danger w-100 mt-4 mb-5 py-3 rounded-pill fw-bold" onclick="resetProgress()">Reset Checklist</button>
+
+    </main>
+
+    <!-- Prism.js for Code Highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
 </body>
 </html>
