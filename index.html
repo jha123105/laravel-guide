@@ -201,9 +201,14 @@ public function yourModels() { return $this->hasMany(YourModel::class); }</code>
                     <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step8">
                     <div class="w-100 overflow-hidden">
                         <label for="step8" class="fw-bold mb-1 cursor-pointer d-block">8. Routes</label>
+                        <p class="text-muted small mb-2">Add these <code>use</code> statements at the top of <code>routes/web.php</code>:</p>
                         <div class="code-container">
                             <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
-                            <pre><code class="language-php">Route::middleware(['auth'])->group(function () {
+                            <pre><code class="language-php">use App\Http\Controllers\YourModelController;
+use App\Http\Controllers\ReportController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', fn() => view('dashboard'))->name('dashboard');
     Route::resource('items', YourModelController::class);
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
@@ -219,9 +224,14 @@ public function yourModels() { return $this->hasMany(YourModel::class); }</code>
                     <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step9">
                     <div class="w-100 overflow-hidden">
                         <label for="step9" class="fw-bold mb-1 cursor-pointer d-block">9. CRUD Controller</label>
+                        <p class="text-muted small mb-2">Add these <code>use</code> statements at the top of your controller:</p>
                         <div class="code-container">
                             <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
-                            <pre><code class="language-php">public function store(Request $request) {
+                            <pre><code class="language-php">use Illuminate\Http\Request;
+use App\Models\YourModel;
+
+// Inside the class:
+public function store(Request $request) {
     $validated = $request->validate([
         'name' => 'required|string|max:255',
         'price' => 'required|numeric|min:0',
@@ -241,9 +251,15 @@ public function yourModels() { return $this->hasMany(YourModel::class); }</code>
                     <input class="form-check-input mt-1 step-checkbox" type="checkbox" id="step10">
                     <div class="w-100 overflow-hidden">
                         <label for="step10" class="fw-bold mb-1 cursor-pointer d-block">10. Report Controller</label>
+                        <p class="text-muted small mb-2">Add these <code>use</code> statements at the top of your controller:</p>
                         <div class="code-container">
                             <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
-                            <pre><code class="language-php">public function index(Request $request) {
+                            <pre><code class="language-php">use Illuminate\Http\Request;
+use App\Models\YourModel;
+use Barryvdh\DomPDF\Facade\Pdf;
+
+// Inside the class:
+public function index(Request $request) {
     $query = YourModel::query();
     if ($request->filled('status')) $query->where('status', $request->status);
     $items = $query->latest()->get();
@@ -253,7 +269,7 @@ public function exportPdf(Request $request) {
     $query = YourModel::query();
     if ($request->filled('status')) $query->where('status', $request->status);
     $items = $query->get();
-    $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('reports.pdf', compact('items'));
+    $pdf = Pdf::loadView('reports.pdf', compact('items'));
     return $pdf->download('report.pdf');
 }</code></pre>
                         </div>
@@ -438,7 +454,7 @@ php artisan serve</code></pre>
 
     <!-- Prism.js Core -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <!-- Prism.js Language Components (This is what makes the colors work!) -->
+    <!-- Prism.js Language Components -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
