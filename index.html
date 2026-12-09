@@ -262,7 +262,7 @@ public function exportPdf(Request $request) {
             </div>
 
             <!-- Phase 4 -->
-            <h4 class="mt-4 mb-3 text-primary border-bottom pb-2 fw-bold" style="font-size: 1.1rem;">Phase 4: Views (Blade)</h4>
+            <h4 class="mt-4 mb-3 text-primary border-bottom pb-2 fw-bold" style="font-size: 1.1rem;">Phase 4: Views (Blade & Tailwind)</h4>
 
             <div class="card step-card mb-3 shadow-sm">
                 <div class="card-body d-flex gap-2 gap-sm-3 align-items-start p-3 p-sm-4">
@@ -273,23 +273,34 @@ public function exportPdf(Request $request) {
                             <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-html">@extends('layouts.app')
 @section('content')
-&lt;div class="p-6"&gt;
-    &lt;a href="{{ route('items.create') }}" class="btn btn-primary"&gt;Add Item&lt;/a&gt;
-    &lt;a href="{{ route('reports.index') }}" class="btn btn-secondary"&gt;Reports&lt;/a&gt;
-    &lt;table class="table mt-4"&gt;
-        @foreach($items as $item)
-        &lt;tr&gt;
-            &lt;td&gt;{{ $item->name }}&lt;/td&gt;
-            &lt;td&gt;{{ $item->price }}&lt;/td&gt;
-            &lt;td&gt;
-                &lt;a href="{{ route('items.edit', $item) }}"&gt;Edit&lt;/a&gt;
-                &lt;form action="{{ route('items.destroy', $item) }}" method="POST" class="d-inline"&gt;
-                    @csrf @method('DELETE')
-                    &lt;button onclick="return confirm('Delete?')"&gt;Delete&lt;/button&gt;
-                &lt;/form&gt;
-            &lt;/td&gt;
-        &lt;/tr&gt;
-        @endforeach
+&lt;div class="p-6 max-w-4xl mx-auto"&gt;
+    &lt;div class="flex justify-between mb-4"&gt;
+        &lt;a href="{{ route('items.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded"&gt;Add Item&lt;/a&gt;
+        &lt;a href="{{ route('reports.index') }}" class="bg-gray-600 text-white px-4 py-2 rounded"&gt;Reports&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;table class="w-full bg-white border-collapse shadow rounded"&gt;
+        &lt;thead class="bg-gray-100"&gt;
+            &lt;tr&gt;
+                &lt;th class="p-3 text-left border-b"&gt;Name&lt;/th&gt;
+                &lt;th class="p-3 text-left border-b"&gt;Price&lt;/th&gt;
+                &lt;th class="p-3 text-left border-b"&gt;Actions&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            @foreach($items as $item)
+            &lt;tr&gt;
+                &lt;td class="p-3 border-b"&gt;{{ $item->name }}&lt;/td&gt;
+                &lt;td class="p-3 border-b"&gt;{{ $item->price }}&lt;/td&gt;
+                &lt;td class="p-3 border-b flex gap-3"&gt;
+                    &lt;a href="{{ route('items.edit', $item) }}" class="text-blue-600"&gt;Edit&lt;/a&gt;
+                    &lt;form action="{{ route('items.destroy', $item) }}" method="POST"&gt;
+                        @csrf @method('DELETE')
+                        &lt;button class="text-red-600" onclick="return confirm('Delete?')"&gt;Delete&lt;/button&gt;
+                    &lt;/form&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            @endforeach
+        &lt;/tbody&gt;
     &lt;/table&gt;
 &lt;/div&gt;
 @endsection</code></pre>
@@ -307,16 +318,17 @@ public function exportPdf(Request $request) {
                             <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-html">@extends('layouts.app')
 @section('content')
-&lt;div class="p-6"&gt;
+&lt;div class="p-6 max-w-lg mx-auto bg-white shadow rounded mt-6"&gt;
+    &lt;h2 class="text-xl font-bold mb-4"&gt;Add New Item&lt;/h2&gt;
     &lt;form action="{{ route('items.store') }}" method="POST"&gt;
         @csrf
-        &lt;input type="text" name="name" placeholder="Name" class="form-control mb-2" required&gt;
-        &lt;input type="number" name="price" placeholder="Price" class="form-control mb-2" required&gt;
-        &lt;select name="status" class="form-control mb-2"&gt;
+        &lt;input type="text" name="name" placeholder="Name" class="w-full border p-2 mb-3 rounded" required&gt;
+        &lt;input type="number" name="price" placeholder="Price" class="w-full border p-2 mb-3 rounded" required&gt;
+        &lt;select name="status" class="w-full border p-2 mb-3 rounded"&gt;
             &lt;option value="Available"&gt;Available&lt;/option&gt;
             &lt;option value="Unavailable"&gt;Unavailable&lt;/option&gt;
         &lt;/select&gt;
-        &lt;button type="submit" class="btn btn-success"&gt;Save&lt;/button&gt;
+        &lt;button type="submit" class="bg-green-600 text-white px-4 py-2 rounded"&gt;Save&lt;/button&gt;
     &lt;/form&gt;
 &lt;/div&gt;
 @endsection</code></pre>
@@ -334,20 +346,35 @@ public function exportPdf(Request $request) {
                             <button class="copy-btn" onclick="copyCode(this)"><i class="bi bi-clipboard"></i> Copy</button>
                             <pre><code class="language-html">@extends('layouts.app')
 @section('content')
-&lt;div class="p-6"&gt;
+&lt;div class="p-6 max-w-4xl mx-auto"&gt;
+    &lt;h2 class="text-xl font-bold mb-4"&gt;Reports&lt;/h2&gt;
+    
     &lt;form method="GET" action="{{ route('reports.index') }}" class="flex gap-2 mb-4"&gt;
-        &lt;select name="status" class="form-control"&gt;
+        &lt;select name="status" class="border p-2 rounded"&gt;
             &lt;option value=""&gt;All Status&lt;/option&gt;
             &lt;option value="Available"&gt;Available&lt;/option&gt;
             &lt;option value="Unavailable"&gt;Unavailable&lt;/option&gt;
         &lt;/select&gt;
-        &lt;button type="submit" class="btn btn-primary"&gt;Filter&lt;/button&gt;
+        &lt;button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded"&gt;Filter&lt;/button&gt;
     &lt;/form&gt;
-    &lt;a href="{{ route('reports.pdf', request()->query()) }}" class="btn btn-danger"&gt;Download PDF&lt;/a&gt;
-    &lt;table class="table mt-4"&gt;
-        @foreach($items as $item)
-        &lt;tr&gt;&lt;td&gt;{{ $item->name }}&lt;/td&gt;&lt;td&gt;{{ $item->status }}&lt;/td&gt;&lt;/tr&gt;
-        @endforeach
+
+    &lt;a href="{{ route('reports.pdf', request()->query()) }}" class="bg-red-600 text-white px-4 py-2 rounded inline-block mb-4"&gt;Download PDF&lt;/a&gt;
+    
+    &lt;table class="w-full bg-white border-collapse shadow rounded"&gt;
+        &lt;thead class="bg-gray-100"&gt;
+            &lt;tr&gt;
+                &lt;th class="p-3 text-left border-b"&gt;Name&lt;/th&gt;
+                &lt;th class="p-3 text-left border-b"&gt;Status&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            @foreach($items as $item)
+            &lt;tr&gt;
+                &lt;td class="p-3 border-b"&gt;{{ $item->name }}&lt;/td&gt;
+                &lt;td class="p-3 border-b"&gt;{{ $item->status }}&lt;/td&gt;
+            &lt;/tr&gt;
+            @endforeach
+        &lt;/tbody&gt;
     &lt;/table&gt;
 &lt;/div&gt;
 @endsection</code></pre>
